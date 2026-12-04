@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="LapCompare Logo">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="url(#logoGrad)"/>
+  <rect x="11" y="13" width="26" height="16" rx="2.5" fill="#ffffff" fill-opacity="0.95"/>
+  <line x1="24" y1="15" x2="24" y2="27" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+  <path d="M14 19h7M14 23h5M27 19h7M27 23h6" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M9 32h30l2 3.5a1 1 0 0 1-.9 1.5H7.9a1 1 0 0 1-.9-1.5L9 32z" fill="#e0f2fe"/>
+</svg>
