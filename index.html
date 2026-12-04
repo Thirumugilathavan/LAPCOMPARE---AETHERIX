@@ -29,9 +29,10 @@
       <nav id="primaryNav" class="primary-nav" aria-label="Primary Navigation">
         <ul class="nav-list">
           <li><a href="#home" class="nav-link">Home</a></li>
-          <li><a href="#compare" class="nav-link">Compare</a></li>
+          <li><a href="#compare" class="nav-link">Compare Laptops</a></li>
           <li><a href="#how-it-works" class="nav-link">Methodology</a></li>
-          <li><a href="#about" class="nav-link">About Team</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -43,12 +44,12 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <span class="hero-badge">HTML5 · CSS3 · Vanilla JS · DOM API</span>
-          <h1 class="hero-title">Laptop Comparison Website</h1>
+          <h1 class="hero-title">Find Your Perfect Laptop</h1>
           <p class="hero-subtitle">
             Select any two laptops from our curated hardware catalog to evaluate processor power, graphics capability, memory, storage, battery endurance, portability, and overall value in a dynamic side-by-side table.
           </p>
           <div class="hero-actions">
-            <a href="#compare" class="btn btn-primary">Start Comparing</a>
+            <a href="#compare" class="btn btn-primary">Compare Now</a>
             <a href="#how-it-works" class="btn btn-outline">How It Works</a>
           </div>
           <div class="hero-stats" aria-label="Platform highlights">
@@ -80,11 +81,36 @@
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Side-by-Side Evaluator</span>
-          <h2 class="section-title">Select Two Laptops to Compare</h2>
+          <h2 class="section-title">Compare Two Laptops</h2>
           <p class="section-subtitle">
-            Pick two different models using the dropdown menus below and click <strong>Compare Laptops</strong> to generate the live specification breakdown.
+            Follow the three simple steps below using the dropdown menus and click <strong>Compare Laptops</strong> to generate the live specification breakdown.
           </p>
         </div>
+
+        <!-- Member 1: Step-by-Step Selection Instructions -->
+        <ol class="instructions-grid" aria-label="Comparison instructions">
+          <li class="instruction-step">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Select First Laptop</h3>
+              <p>Choose your first laptop model from the Model A dropdown menu.</p>
+            </div>
+          </li>
+          <li class="instruction-step">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Select Second Laptop</h3>
+              <p>Choose a second model from the Model B dropdown to compare against.</p>
+            </div>
+          </li>
+          <li class="instruction-step">
+            <span class="step-number">3</span>
+            <div>
+              <h3>Click Compare</h3>
+              <p>Click Compare Laptops to view category winners and detailed specs.</p>
+            </div>
+          </li>
+        </ol>
 
         <form id="comparisonForm" class="comparison-form" novalidate>
           <div class="selection-grid">
@@ -203,7 +229,7 @@
 
         <div class="team-grid">
           <article class="team-card">
-            <span class="member-role-badge">Member 1</span>
+            <span class="member-role-badge">Member 1 · Yasini</span>
             <h3 class="team-title">Frontend &amp; UI Development</h3>
             <p class="team-desc">
               Designed the responsive page architecture, navigation header, hero section, selection cards, visual highlighting system, and mobile-friendly stylesheets in <code>index.html</code> and <code>css/style.css</code>.
@@ -234,6 +260,45 @@
             </p>
           </article>
         </div>
+
+        <!-- Member 1: Highlighted Specifications Considered -->
+        <div class="specs-strip">
+          <h3 class="specs-strip-title">Key Specifications Considered</h3>
+          <ul class="specs-tags">
+            <li class="spec-tag">Processor (CPU)</li>
+            <li class="spec-tag">Graphics (GPU)</li>
+            <li class="spec-tag">Memory (RAM)</li>
+            <li class="spec-tag">Storage (SSD)</li>
+            <li class="spec-tag">Display Size &amp; Resolution</li>
+            <li class="spec-tag">Battery Life</li>
+            <li class="spec-tag">Weight &amp; Build</li>
+            <li class="spec-tag">Price &amp; Value</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Member 1: Contact Section -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-content">
+            <h2>Have Questions or Feedback?</h2>
+            <p>
+              LapCompare is developed by Team AETHERIX as a collaborative four-member college web engineering project. Reach out for suggestions, bug reports, or catalog additions.
+            </p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span class="contact-label">Project Team</span>
+              <span class="contact-value">Team AETHERIX &bull; Members 1&ndash;4</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Repository</span>
+              <a href="https://github.com/Thirumugilathavan/LAPCOMPARE---AETHERIX" target="_blank" rel="noopener noreferrer" class="contact-value">LAPCOMPARE &ndash; AETHERIX on GitHub</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -247,7 +312,7 @@
           <span class="footer-title">LapCompare — Laptop Comparison Website</span>
         </div>
         <p class="footer-copy">
-          College Web Technology Project · Team AETHERIX (Members 1–4)
+          &copy; 2026 LapCompare &middot; College Web Technology Project &middot; Team AETHERIX (Members 1&ndash;4)
         </p>
       </div>
 
@@ -260,9 +325,10 @@
         </div>
         <nav class="footer-links" aria-label="Footer Navigation">
           <a href="#home">Home</a>
-          <a href="#compare">Compare</a>
+          <a href="#compare">Compare Laptops</a>
           <a href="#how-it-works">Methodology</a>
           <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </nav>
       </div>
     </div>
