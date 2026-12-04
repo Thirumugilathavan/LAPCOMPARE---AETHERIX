@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Member 1: Header & Navigation Bar -->
   <header class="site-header">
     <div class="container header-inner">
@@ -38,7 +40,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Member 1: Hero Section -->
     <section id="home" class="hero-section">
       <div class="container hero-grid">
@@ -46,7 +48,7 @@
           <span class="hero-badge">HTML5 · CSS3 · Vanilla JS · DOM API</span>
           <h1 class="hero-title">Find Your Perfect Laptop</h1>
           <p class="hero-subtitle">
-            Select any two laptops from our curated hardware catalog to evaluate processor power, graphics capability, memory, storage, battery endurance, portability, and overall value in a dynamic side-by-side table.
+            Select any two laptops from our curated hardware catalog to evaluate processor and graphics details, memory, storage, resolution, battery endurance, portability, and INR pricing in a dynamic side-by-side table.
           </p>
           <div class="hero-actions">
             <a href="#compare" class="btn btn-primary">Compare Now</a>
@@ -54,11 +56,11 @@
           </div>
           <div class="hero-stats" aria-label="Platform highlights">
             <div class="stat-item">
-              <span class="stat-value" id="catalogCountStat">14</span>
+              <span class="stat-value" id="catalogCountStat">15</span>
               <span class="stat-label">Laptop Models</span>
             </div>
             <div class="stat-item">
-              <span class="stat-value">7</span>
+              <span class="stat-value">6</span>
               <span class="stat-label">Scored Specs</span>
             </div>
             <div class="stat-item">
@@ -193,7 +195,7 @@
             <div class="feature-icon" aria-hidden="true">01</div>
             <h3 class="feature-title">Structured Array Database</h3>
             <p class="feature-text">
-              All laptop models and realistic specifications (CPU, GPU, RAM, storage, battery life, weight, display, and price) are stored in a structured JavaScript array inside <code>js/laptops.js</code> and dynamically bound to both dropdown menus.
+              15 sample laptop models across 6 brands with specifications (CPU, GPU, RAM, storage &amp; type, display size, resolution, battery life, OS, weight, and INR price) are stored inside <code>js/laptops.js</code> and dynamically bound to both dropdown menus.
             </p>
           </article>
 
@@ -201,7 +203,7 @@
             <div class="feature-icon" aria-hidden="true">02</div>
             <h3 class="feature-title">Conditional Spec Evaluation</h3>
             <p class="feature-text">
-              JavaScript <code>if / else if / else</code> conditions compare each metric according to its real-world direction—higher values win for RAM, storage, and battery life, while lower values win for price and weight.
+              JavaScript <code>if / else if / else</code> conditions score 6 objectively comparable specs—higher values win for RAM, storage, resolution, and battery life, while lower values win for weight and price (INR). CPU, GPU, display size, and OS are displayed descriptively without benchmark claims.
             </p>
           </article>
 
@@ -237,10 +239,10 @@
           </article>
 
           <article class="team-card">
-            <span class="member-role-badge">Member 2</span>
+            <span class="member-role-badge">Member 2 · Yazh</span>
             <h3 class="team-title">Laptop Database &amp; Dropdowns</h3>
             <p class="team-desc">
-              Curated the multi-brand laptop array dataset, dynamic dropdown population, selection preview cards, and lookup helpers (<code>getLaptopById</code>, <code>getSelectedLaptops</code>) in <code>js/laptops.js</code>.
+              Curated the 15-laptop INR dataset, dynamic dropdown population, duplicate-selection prevention, selection preview cards, and lookup helpers (<code>getLaptopById</code>, <code>getSelectedLaptops</code>) in <code>js/laptops.js</code>.
             </p>
           </article>
 
@@ -265,14 +267,16 @@
         <div class="specs-strip">
           <h3 class="specs-strip-title">Key Specifications Considered</h3>
           <ul class="specs-tags">
+            <li class="spec-tag">Brand &amp; Model</li>
             <li class="spec-tag">Processor (CPU)</li>
             <li class="spec-tag">Graphics (GPU)</li>
             <li class="spec-tag">Memory (RAM)</li>
-            <li class="spec-tag">Storage (SSD)</li>
+            <li class="spec-tag">Storage &amp; Type</li>
             <li class="spec-tag">Display Size &amp; Resolution</li>
             <li class="spec-tag">Battery Life</li>
-            <li class="spec-tag">Weight &amp; Build</li>
-            <li class="spec-tag">Price &amp; Value</li>
+            <li class="spec-tag">Operating System</li>
+            <li class="spec-tag">Weight &amp; Portability</li>
+            <li class="spec-tag">Price (INR)</li>
           </ul>
         </div>
       </div>
@@ -335,7 +339,7 @@
   </footer>
 
   <!-- Shared Integration Contract: laptops.js must load before comparison.js -->
-  <script src="js/laptops.js"></script>
-  <script src="js/comparison.js"></script>
+  <script defer src="js/laptops.js"></script>
+  <script defer src="js/comparison.js"></script>
 </body>
 </html>

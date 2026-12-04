@@ -12,86 +12,28 @@ A responsive, vanilla JavaScript web application that enables users to select an
 
 ## Project Objectives
 
-1. Provide a clean, intuitive web interface for selecting two laptop models using dropdown menus.
+1. Provide a clean, accessible web interface for selecting two laptop models using dropdown menus.
 2. Store structured laptop specifications inside a JavaScript array covering multiple brands and categories.
-3. Evaluate hardware, portability, and pricing differences using explicit JavaScript conditional statements.
+3. Evaluate objectively comparable hardware, portability, display resolution, and INR pricing differences using explicit JavaScript conditional statements.
 4. Construct the comparison summary, category winners, and specification table dynamically via DOM manipulation (without static HTML tables or hardcoded results).
-5. Validate edge cases gracefully (empty selections, single selection, duplicate selection, and repeat comparisons).
-6. Deliver a responsive layout across desktop, tablet, and mobile viewports without external frameworks.
+5. Validate edge cases gracefully (empty selections, single selection, invalid IDs, duplicate selection prevention, swap/reset controls, and repeat comparisons).
+6. Deliver a responsive layout across desktop, tablet, and mobile viewports using only HTML5, CSS3, and Vanilla JavaScript.
 
 ---
 
 ## Technologies Used
 
-- **HTML5**: Semantic document structure (`header`, `main`, `section`, `form`, `footer`) and accessible form labels/ARIA attributes.
+- **HTML5**: Semantic document structure (`header`, `main`, `section`, `form`, `footer`), skip-to-content link, and accessible form labels/ARIA attributes.
 - **CSS3**: CSS custom properties, Flexbox, CSS Grid, responsive media queries, and visual winner/tie highlights.
-- **Vanilla JavaScript (ES6+)**: Array methods, modular helper functions, and conditional logic (`if / else if / else`).
+- **Vanilla JavaScript (ES6+)**: Array methods, modular helper functions, resolution pixel parsing, and conditional logic (`if / else if / else`).
 - **DOM Manipulation API**: `document.getElementById`, `document.createElement`, `textContent`, `replaceChildren`, and `appendChild`.
 
 ---
 
-## Main Features
-
-- **Curated Multi-Brand Catalog**: 14 realistic laptops across 10 brands (Apple, Dell, HP, Lenovo, ASUS, Acer, MSI, Microsoft, Samsung, and LG).
-- **Dynamic Dropdowns & Quick Previews**: Both `#laptop1` and `#laptop2` dropdowns populate automatically from the dataset and show quick spec tags on selection.
-- **Conditional Feature Comparison**: Evaluates CPU benchmark tier, GPU tier, RAM, storage, battery life, weight, and price—applying higher-is-better or lower-is-better rules per metric.
-- **Category Breakdown & Overall Verdict**: Summarizes winners across **Performance**, **Portability & Battery**, and **Value for Money**, plus overall winner or tie detection.
-- **Dynamic DOM Result Table**: Generates a responsive comparison table on demand and cleanly replaces old results on re-comparison.
-- **Input Validation & Controls**: Detects missing or duplicate selections with clear alerts, and provides **Swap** and **Reset** actions.
-
----
-
-## How the Laptop Database Works (`js/laptops.js`)
-
-All laptop models live in the `laptops` array inside `js/laptops.js`. Each object stores readable display metadata (`brand`, `model`, `category`, `display`, `os`, `ports`) alongside numeric comparison attributes (`processorScore`, `gpuScore`, `ram`, `storage`, `batteryLife`, `weight`, `price`) so conditional checks compare pure numbers rather than formatted strings.
-
-On `DOMContentLoaded`:
-- `populateDropdown()` appends `<option>` nodes to `#laptop1` and `#laptop2` using `document.createElement("option")`.
-- `getLaptopById(id)` resolves any laptop object by its unique `id`.
-- `getSelectedLaptops()` reads `#laptop1` and `#laptop2` values and returns `{ laptop1Id, laptop2Id, laptop1, laptop2 }`.
-
----
-
-## How the Comparison Algorithm Works (`js/comparison.js`)
-
-When `#compareBtn` is clicked:
-1. `handleCompare()` retrieves `{ laptop1, laptop2 }` via `getSelectedLaptops()`.
-2. `validateSelection()` checks whether both laptops are missing, only one is selected, or the same model was selected twice.
-3. `evaluateLaptopComparison()` loops through `COMPARISON_SPECS` and calls `compareMetric(val1, val2, higherIsBetter)`:
-   - For **Processor**, **Graphics**, **RAM**, **Storage**, and **Battery Life** (`higherIsBetter: true`): higher value wins.
-   - For **Weight** and **Price** (`higherIsBetter: false`): lower value wins.
-   - Equal values return `"tie"`.
-4. Wins are tallied across **Performance**, **Portability & Battery**, and **Value for Money**, and an overall `if / else if / else` check determines the overall winner or an evenly matched tie.
-
----
-
-## How DOM Manipulation Generates the Table
-
-Inside `renderComparisonResults()`:
-1. `container.replaceChildren()` clears any previous validation alert, ready card, or prior comparison table so results never duplicate.
-2. Summary banner (`section.comparison-summary`) and category cards (`div.category-grid`) are created via `document.createElement()` and populated safely using `textContent`.
-3. A responsive wrapper (`div.table-responsive`) and `<table>` (`thead`, `tbody`, `tr`, `th`, `td`) are created dynamically row by row, applying `.spec-winner` (green highlight + badge) or `.spec-tie` classes based on each row's comparison outcome.
-
----
-
-## Shared Integration Contract
-
-| Layer | Contract Symbol / ID | Purpose |
-| --- | --- | --- |
-| HTML (`index.html`) | `#laptop1` | First laptop `<select>` dropdown |
-| HTML (`index.html`) | `#laptop2` | Second laptop `<select>` dropdown |
-| HTML (`index.html`) | `#compareBtn` | Trigger button for comparison |
-| HTML (`index.html`) | `#comparisonResult` | Container where dynamic DOM output renders |
-| Database (`js/laptops.js`) | `laptops` | Array of laptop specification objects |
-| Database (`js/laptops.js`) | `getLaptopById(id)` | Lookup helper returning laptop object or `null` |
-| Database (`js/laptops.js`) | `getSelectedLaptops()` | Returns selected IDs and resolved laptop objects |
-
----
-
-## Folder Structure
+## Project Folder Structure
 
 ```text
-Laptop-Comparison-Website/
+LAPCOMPARE---AETHERIX/
 │
 ├── index.html
 │
@@ -111,25 +53,92 @@ Laptop-Comparison-Website/
 
 ---
 
-## Instructions to Run the Project
+## Team Contribution Breakdown
 
-1. Clone or open the project folder (`d:\AETHERIX - LAPCOMPARE`).
-2. Start a local static development server from the project root:
-   ```bash
-   python -m http.server 8000
-   ```
-   *(Or use the VS Code **Live Server** extension / `npx serve .`)*
-3. Open your browser and visit:
-   ```text
-   http://localhost:8000
-   ```
-4. Choose two different laptops from **First Laptop** and **Second Laptop**, then click **Compare Laptops**.
+- **Member 1 (Yasini — `feature/yasini-laptop-comparison`)**: Built and enhanced the responsive frontend in `index.html` and `css/style.css`, including navigation, hero section, 3-step comparison instructions, selection cards, key specifications strip, contact section, and footer.
+- **Member 2 (Yazh — `feature/yazh-laptop-comparison`)**: Authored the 15-laptop INR dataset, dynamic dropdown population, duplicate-selection prevention, selection preview cards, INR/storage formatters, and lookup contract (`getLaptopById`, `getSelectedLaptops`) in `js/laptops.js`.
+- **Member 3 & Member 4 (Thirumugil — `thirumugil` base + Final Integration on `feature/final-laptop-comparison-integration`)**: Implemented the conditional comparison algorithm and dynamic DOM table rendering in `js/comparison.js`, created custom SVG assets (`assets/logo.svg`, `assets/hero-laptop.svg`), aligned all shared IDs and modules, resolved specification & edge-case gaps, executed automated DOM and headless browser QA tests, and finalized documentation.
 
 ---
 
-## Team Member Contributions
+## Laptop Data Structure (`js/laptops.js`)
 
-- **Member 1 – Frontend and UI Development**: Built the HTML5 structure (`index.html`), modern responsive CSS3 layout and visual highlighting (`css/style.css`), and vector graphics (`assets/`).
-- **Member 2 – Laptop Database and Dropdown Functionality**: Authored the multi-brand laptop catalog array, dynamic dropdown population, selection previews, and lookup contract (`js/laptops.js`).
-- **Member 3 – Comparison Algorithm and Dynamic Result Table**: Implemented specification conditions, category scoring, validation alerts, and dynamic DOM table generation (`js/comparison.js`).
-- **Member 4 – Integration, Testing, Debugging and Final Delivery**: Established the shared ID and JavaScript contract, verified script loading and state updates, executed end-to-end QA tests across viewports, and compiled `README.md`.
+All 15 sample laptop models across 6 brands (HP, Dell, Lenovo, ASUS, Acer, Apple) live in the `laptops` array inside `js/laptops.js`.
+
+> **Data Disclaimer**: All laptop specifications and prices (in Indian Rupees / INR) are realistic sample data created for academic demonstration. They do not represent live retail prices or official OEM quotes.
+
+Each laptop object includes:
+
+- **Identity & Descriptive Fields**: `id`, `brand`, `model`, `category`, `processor`, `storageType`, `graphics`, `displaySize`, `operatingSystem`, `ports`
+- **Comparable Numeric / Parsed Fields**: `ram` (GB), `storage` (GB), `resolution` (parsed to total pixel count), `batteryLife` (hours), `weight` (kg), `price` (INR)
+
+On initialization (`DOMContentLoaded` / `defer`):
+- `populateDropdown()` appends `<option>` nodes to `#laptop1` and `#laptop2`.
+- `syncDropdownAvailability()` disables the currently selected model in the paired dropdown to prevent duplicate selection.
+- `getLaptopById(id)` resolves any laptop object by its unique `id`.
+- `getSelectedLaptops()` reads `#laptop1` and `#laptop2` and returns `{ laptop1Id, laptop2Id, laptop1, laptop2, isValid, error }`.
+
+---
+
+## How the Comparison Logic Works (`js/comparison.js`)
+
+When `#compareBtn` is clicked (or `#comparisonForm` is submitted):
+1. `handleCompare()` retrieves `{ laptop1, laptop2 }` via `getSelectedLaptops()`.
+2. `validateSelection()` checks for missing selections, invalid IDs, or duplicate selections and renders a `role="alert"` banner if invalid.
+3. `evaluateLaptopComparison()` evaluates 15 specification rows across all 13 core categories (`Brand`, `Model`, `Processor`, `RAM`, `Storage`, `Storage Type`, `Graphics`, `Display Size`, `Resolution`, `Battery Life`, `Operating System`, `Weight`, `Price (INR)`, plus `Category` and `Ports & Connectivity`):
+   - **6 Objectively Comparable Specifications**:
+     - **RAM** (`higherIsBetter: true`): higher capacity wins.
+     - **Storage** (`higherIsBetter: true`): higher capacity wins.
+     - **Resolution** (`higherIsBetter: true`): higher pixel count (`width × height`) wins.
+     - **Battery Life** (`higherIsBetter: true`): longer endurance wins.
+     - **Weight** (`higherIsBetter: false`): lighter weight wins for portability.
+     - **Price (INR)** (`higherIsBetter: false`): lower price wins for affordability.
+   - **Descriptive Specifications**: `Brand`, `Model`, `Category`, `Processor (CPU)`, `Storage Type`, `Graphics (GPU)`, `Display Size`, `Operating System`, and `Ports & Connectivity` are displayed neutrally without alphabetical/numerical sorting or arbitrary benchmark rankings.
+4. Wins are tallied across **Hardware & Display**, **Portability & Battery**, and **Value for Money**, and an overall `if / else if / else` check determines the specification-based winner or an evenly matched tie.
+5. Every result banner clearly states that the verdict is based strictly on the 6 objectively comparable specifications, **not independent benchmark testing**.
+6. `renderComparisonResults()` calls `container.replaceChildren()` first so repeat comparisons cleanly replace previous tables with zero duplication.
+
+---
+
+## Functional Features
+
+- **15-Model Multi-Brand Catalog** with INR (`₹`) pricing and quick hardware preview cards.
+- **Dynamic Dropdowns & Duplicate Prevention** that keep paired dropdown availability synchronized on change, swap, and reset.
+- **Swap & Reset Controls** (`#swapBtn`, `#resetBtn`) to reverse selections or restore the ready state.
+- **Dynamic DOM Comparison Table** with `.spec-winner` (green) and `.spec-tie` visual indicators.
+- **Responsive Navigation & Mobile Layout** with hamburger menu toggle (`#navToggle`) and horizontally scrollable table wrapper (`.table-responsive`).
+
+---
+
+## How to Run Locally
+
+1. Clone or open the repository folder (`LAPCOMPARE---AETHERIX`).
+2. Start a local static server from the project root:
+   ```bash
+   python -m http.server 8000
+   ```
+   *(Or use VS Code Live Server / `npx serve .`)*
+3. Open your browser and visit:
+   ```text
+   http://localhost:8000/
+   ```
+4. Select two different laptops from **First Laptop** and **Second Laptop**, then click **Compare Laptops**.
+
+---
+
+## Testing Performed
+
+The integrated application on `feature/final-laptop-comparison-integration` was verified using:
+
+- **JavaScript Syntax Checks**: `node --check js/laptops.js` and `node --check js/comparison.js` (passed with exit code 0).
+- **Automated Unit & Mock-DOM Integration Suite**: Verified 15 unique laptops, all required fields, dropdown population, duplicate prevention, empty/partial/invalid selection alerts, all 15 comparison rows, tie logic, missing-value safety, re-comparison replacement, swap, and reset.
+- **Real Headless Microsoft Edge End-to-End Test (CDP)**: Served over local HTTP and tested at desktop (`1280×800`) and mobile (`375×812`) viewports — verified asset loading (`logo.svg`, `hero-laptop.svg`), dropdown sync, comparison table rendering, re-comparison replacement, swap/reset, mobile menu toggle, zero horizontal page overflow, zero console errors, and zero HTTP 4xx/5xx responses.
+
+---
+
+## Known Limitations
+
+- **Sample Data Only**: Laptop prices (INR) and specifications are static sample entries in `js/laptops.js`, not fetched from a live retail or manufacturer API.
+- **No CPU/GPU Benchmark Ranking**: Processor and graphics cards are shown descriptively rather than scored, as reliable cross-generation performance ranking requires workload-specific benchmark suites.
+- **Static Client-Side App**: Comparisons are not saved to a backend database or URL query parameters across page reloads.
+- **Modern Browser Requirement**: Uses ES6+ syntax and DOM APIs (`replaceChildren`, `Number.isFinite`) intended for modern evergreen browsers.

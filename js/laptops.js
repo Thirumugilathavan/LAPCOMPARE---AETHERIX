@@ -394,11 +394,15 @@ const VALIDATION_ATTR = "data-laptop-validation";
  * @returns {string}
  */
 function formatStorage(storageGb) {
-  if (storageGb >= 1024 && storageGb % 1024 === 0) {
-    const tb = storageGb / 1024;
-    return `${tb} TB (${storageGb} GB)`;
+  const numericGb = Number(storageGb);
+  if (!Number.isFinite(numericGb) || numericGb <= 0) {
+    return "Not Specified";
   }
-  return `${storageGb} GB`;
+  if (numericGb >= 1024 && numericGb % 1024 === 0) {
+    const tb = numericGb / 1024;
+    return `${tb} TB (${numericGb} GB)`;
+  }
+  return `${numericGb} GB`;
 }
 
 /**
@@ -407,7 +411,11 @@ function formatStorage(storageGb) {
  * @returns {string}
  */
 function formatPrice(amount) {
-  return `₹${Number(amount).toLocaleString("en-IN")}`;
+  const numericAmount = Number(amount);
+  if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
+    return "Not Specified";
+  }
+  return `₹${numericAmount.toLocaleString("en-IN")}`;
 }
 
 /**
@@ -480,6 +488,9 @@ function clearValidationMessage() {
   const existingAlert = resultContainer.querySelector(`[${VALIDATION_ATTR}="true"]`);
   if (existingAlert) {
     existingAlert.remove();
+    if (resultContainer.children.length === 0 && typeof renderReadyState === "function") {
+      renderReadyState(resultContainer);
+    }
   }
 }
 
@@ -842,6 +853,7 @@ if (typeof module !== "undefined" && module.exports) {
     formatStorage,
     formatPrice,
     renderSelectionPreview,
+    syncDropdownAvailability,
     initLaptopDatabaseUI
   };
 }

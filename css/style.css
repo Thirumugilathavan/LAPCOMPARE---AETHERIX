@@ -67,6 +67,25 @@ body {
   background-color: var(--bg-page);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
 }
 
 img {
@@ -720,6 +739,14 @@ code {
   margin: 0;
   color: #e2e8f0;
   font-size: 0.97rem;
+}
+
+.summary-disclaimer {
+  margin: 0.85rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.84rem;
+  color: #cbd5e1;
 }
 
 /* Category Breakdown Grid */
@@ -1378,4 +1405,20 @@ a.contact-value:hover {
   .contact-card {
     padding: 1.6rem;
   }
+}
+
+/* Prevent horizontal grid/flex blowouts on narrow mobile screens */
+.hero-content,
+.hero-visual,
+.selection-card,
+.category-card,
+.feature-card,
+.team-card,
+.contact-content,
+.contact-details {
+  min-width: 0;
+}
+
+.contact-value {
+  overflow-wrap: anywhere;
 }
